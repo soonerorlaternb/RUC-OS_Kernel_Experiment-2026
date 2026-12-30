@@ -1,0 +1,1 @@
+cmd_/home/user/Kernel/share/os_kernal/StatPlus/Module.symvers := sed 's/ko$$/o/' /home/user/Kernel/share/os_kernal/StatPlus/modules.order | scripts/mod/modpost    -o /home/user/Kernel/share/os_kernal/StatPlus/Module.symvers -e -i Module.symvers   -T -

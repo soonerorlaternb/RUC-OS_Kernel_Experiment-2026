@@ -1,0 +1,1 @@
+cmd_/home/user/Kernel/share/os_kernal/AddSyscall/add_syscall.mod := printf '%s\n'   add_syscall.o | awk '!x[$$0]++ { print("/home/user/Kernel/share/os_kernal/AddSyscall/"$$0) }' > /home/user/Kernel/share/os_kernal/AddSyscall/add_syscall.mod

@@ -6,7 +6,7 @@
 #include <linux/sched.h>
 #include <linux/kallsyms.h>
 
-#define __NR_syscall 335    // 保持原系统调用号
+#define __NR_syscall 415    // 保持原系统调用号
 unsigned long *sys_call_table;
 
 unsigned int clear_and_return_cr0(void);
@@ -21,16 +21,16 @@ unsigned int clear_and_return_cr0(void)
 {
     unsigned int cr0 = 0;
     unsigned int ret;
-    asm volatile ("movq %%cr0, %%rax" : "=a"(cr0));
+    asm volatile("movl %%cr0, %%eax" : "=a"(cr0));
     ret = cr0;
-    cr0 &= 0xfffeffff;
-    asm volatile ("movq %%rax, %%cr0" :: "a"(cr0));
+    cr0 &= ~0x00010000U;
+    asm volatile("movl %%eax, %%cr0" :: "a"(cr0));
     return ret;
 }
 
 void setback_cr0(unsigned int val)
 {
-    asm volatile ("movq %%rax, %%cr0" :: "a"(val));
+    asm volatile("movl %%eax, %%cr0" :: "a"(val));
 }
 
 static int sys_mycall(void)
@@ -41,14 +41,14 @@ static int sys_mycall(void)
 static int __init init_addsyscall(void)
 {
     // TODO: get sys_call_table 
-    
+    sys_call_table = (unsigned long *)kallsyms_lookup_name("sys_call_table");
     anything_saved = (int (*)(void))(sys_call_table[__NR_syscall]);
-    
     orig_cr0 = clear_and_return_cr0();
-    // TODO: modify sys_call_table item
 
+    // TODO: modify sys_call_table item
+    sys_call_table[__NR_syscall] = (unsigned long)sys_mycall;
     setback_cr0(orig_cr0);
-    
+
     return 0;
 }
 

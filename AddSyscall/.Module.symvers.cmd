@@ -1,0 +1,1 @@
+cmd_/home/user/Kernel/share/os_kernal/AddSyscall/Module.symvers := sed 's/ko$$/o/' /home/user/Kernel/share/os_kernal/AddSyscall/modules.order | scripts/mod/modpost    -o /home/user/Kernel/share/os_kernal/AddSyscall/Module.symvers -e -i Module.symvers   -T -

@@ -1,0 +1,1 @@
+cmd_/home/user/Kernel/share/os_kernal/StatPlus/stat_plus.mod := printf '%s\n'   stat_plus.o | awk '!x[$$0]++ { print("/home/user/Kernel/share/os_kernal/StatPlus/"$$0) }' > /home/user/Kernel/share/os_kernal/StatPlus/stat_plus.mod

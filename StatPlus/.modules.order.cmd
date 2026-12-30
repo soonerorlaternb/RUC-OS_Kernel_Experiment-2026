@@ -1,0 +1,1 @@
+cmd_/home/user/Kernel/share/os_kernal/StatPlus/modules.order := {   echo /home/user/Kernel/share/os_kernal/StatPlus/stat_plus.ko; :; } | awk '!x[$$0]++' - > /home/user/Kernel/share/os_kernal/StatPlus/modules.order

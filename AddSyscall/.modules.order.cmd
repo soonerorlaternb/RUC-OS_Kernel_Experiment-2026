@@ -1,0 +1,1 @@
+cmd_/home/user/Kernel/share/os_kernal/AddSyscall/modules.order := {   echo /home/user/Kernel/share/os_kernal/AddSyscall/add_syscall.ko; :; } | awk '!x[$$0]++' - > /home/user/Kernel/share/os_kernal/AddSyscall/modules.order

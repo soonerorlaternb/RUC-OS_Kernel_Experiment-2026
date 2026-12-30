@@ -2,7 +2,7 @@
 #include <sys/syscall.h>
 #include <unistd.h>
 
-#define MY_SYSCALL_NR 335
+#define MY_SYSCALL_NR 415
 
 int main() {
     long pid = syscall(MY_SYSCALL_NR);

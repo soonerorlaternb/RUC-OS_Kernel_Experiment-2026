@@ -1,0 +1,1 @@
+cmd_/home/user/Kernel/share/os_kernal/RootKit/HookSyscall/Module.symvers := sed 's/ko$$/o/' /home/user/Kernel/share/os_kernal/RootKit/HookSyscall/modules.order | scripts/mod/modpost    -o /home/user/Kernel/share/os_kernal/RootKit/HookSyscall/Module.symvers -e -i Module.symvers   -T -

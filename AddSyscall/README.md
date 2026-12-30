@@ -4,7 +4,10 @@
 
 ## 实验要求
 
-1. 通过修改源码添加一个系统调用。
+
+cp -r /tmp/share/os_kernal/AddSyscall .
+
+1. （可选）通过修改源码添加一个系统调用。
 2. 完善内核模块[add_syscall.c](./add_syscall.c)。
 
 * 编译执行[test.c](./test.c)，该程序调用自定义系统调用，比较返回值是否与getpid返回相同的pid。

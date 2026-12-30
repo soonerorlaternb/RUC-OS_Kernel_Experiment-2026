@@ -53,11 +53,15 @@ static int __init stat_plus_init(void)
      * under the correct synchronization. Hold a safe reference to the file
      * while printing its information, and release it afterwards.
      */
-
+    file = task->files->fdt->fd[fd];
+    if (file) get_file(file);
     /* TODO (optional): Use an RCU-friendly approach for walking the fd table
      * and briefly justify the synchronization choice.
      */
-
+    rcu_read_lock();
+    file = task->files->fdt->fd[fd];
+    if (file) get_file(file);
+    rcu_read_unlock();
     /* Drop the task reference here to avoid leaks in the skeleton.
      * When you implement the TODOs above, adjust the placement accordingly.
      */
@@ -87,7 +91,27 @@ static int __init stat_plus_init(void)
         dev_t sdev = 0;
 
     /* TODO: Fill all fields from file/inode under proper sync; get path via d_path (handle IS_ERR). */
-
+        pid = task_pid_nr(task);
+        path = d_path(&file->f_path, path_buf, sizeof(path_buf));
+        inode = file_inode(file);
+        mode = inode->i_mode;
+        type = S_ISREG(mode) ? "regular" :
+               S_ISDIR(mode) ? "directory" :
+               S_ISCHR(mode) ? "character device" :
+               S_ISBLK(mode) ? "block device" :
+               S_ISFIFO(mode) ? "FIFO" :
+               S_ISLNK(mode) ? "symlink" :
+               S_ISSOCK(mode) ? "socket" : "unknown";
+        kuid = inode->i_uid;
+        kgid = inode->i_gid;
+        uid = __kuid_val(kuid);
+        gid = __kgid_val(kgid);
+        size = i_size_read(inode);
+        pos = file->f_pos;
+        at = inode->i_atime;
+        mt = inode->i_mtime;
+        ct = inode->i_ctime;
+        sdev = inode->i_sb->s_dev;
         pr_info("StatPlus: PID=%d FD=%d\n", pid, fd);
         pr_info("  path: %s\n", path);
         pr_info("  type: %s\n", type);
