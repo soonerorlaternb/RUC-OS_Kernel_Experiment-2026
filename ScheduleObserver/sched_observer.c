@@ -49,10 +49,10 @@ static int __init sched_observer_init(void) {
             return PTR_ERR(threads[i].task);
         }
         kthread_bind(threads[i].task, 0);  // 将线程绑定到同一个cpu
+        wake_up_process(threads[i].task);
 
         // TODO: set thread priority
         set_user_nice(threads[i].task, nice_vals[i]);
-        wake_up_process(threads[i].task);
     }
 
     return 0;
