@@ -944,6 +944,7 @@ deps_/home/user/Kernel/share/os_kernal/RootKit/RedirectFile/redirect_file.o := \
   include/linux/projid.h \
   include/uapi/linux/quota.h \
   include/linux/nfs_fs_i.h \
+  include/linux/file.h \
   include/linux/fdtable.h \
   include/linux/nospec.h \
 
