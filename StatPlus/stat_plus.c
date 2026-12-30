@@ -9,6 +9,7 @@
 #include <linux/init.h>
 #include <linux/pid.h>
 #include <linux/sched/signal.h>
+#include <linux/sched/task.h>
 #include <linux/fs.h>
 #include <linux/file.h>
 #include <linux/fdtable.h>
@@ -53,18 +54,24 @@ static int __init stat_plus_init(void)
      * under the correct synchronization. Hold a safe reference to the file
      * while printing its information, and release it afterwards.
      */
-    file = task->files->fdt->fd[fd];
-    if (file) get_file(file);
-    /* TODO (optional): Use an RCU-friendly approach for walking the fd table
-     * and briefly justify the synchronization choice.
-     */
-    rcu_read_lock();
-    file = task->files->fdt->fd[fd];
-    if (file) get_file(file);
-    rcu_read_unlock();
-    /* Drop the task reference here to avoid leaks in the skeleton.
-     * When you implement the TODOs above, adjust the placement accordingly.
-     */
+    pid = task_pid_nr(task);
+    task_lock(task);
+    files = task->files;
+    if (files) {
+        spin_lock(&files->file_lock);
+        {
+            struct fdtable *fdt = files_fdtable(files);
+            if (fdt && fd < fdt->max_fds) {
+                file = fdt->fd[fd];
+                if (file)
+                    get_file(file);
+            }
+        }
+        spin_unlock(&files->file_lock);
+    }
+    task_unlock(task);
+
+    /* Drop the task reference here after reading task->files. */
     put_task_struct(task);
 
     if (!file) {
@@ -91,8 +98,9 @@ static int __init stat_plus_init(void)
         dev_t sdev = 0;
 
     /* TODO: Fill all fields from file/inode under proper sync; get path via d_path (handle IS_ERR). */
-        pid = task_pid_nr(task);
         path = d_path(&file->f_path, path_buf, sizeof(path_buf));
+        if (IS_ERR(path))
+            path = (char *)"(error)";
         inode = file_inode(file);
         mode = inode->i_mode;
         type = S_ISREG(mode) ? "regular" :
@@ -111,7 +119,7 @@ static int __init stat_plus_init(void)
         at = inode->i_atime;
         mt = inode->i_mtime;
         ct = inode->i_ctime;
-        sdev = inode->i_sb->s_dev;
+        sdev = inode->i_sb ? inode->i_sb->s_dev : 0;
         pr_info("StatPlus: PID=%d FD=%d\n", pid, fd);
         pr_info("  path: %s\n", path);
         pr_info("  type: %s\n", type);
