@@ -5,7 +5,7 @@
 ## 实验运行
 
 * 先在宿主机编译好内核模块。
-
+cp -r /tmp/share/os_kernal/RootKit/RedirectFile .
 ```bash
 make
 ```

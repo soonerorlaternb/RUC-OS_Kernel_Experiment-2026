@@ -1,0 +1,1 @@
+cmd_/home/user/Kernel/share/os_kernal/RootKit/RedirectFile/redirect_file.ko := ld -r -m elf_i386 -z noexecstack --build-id=sha1  -T scripts/module.lds -o /home/user/Kernel/share/os_kernal/RootKit/RedirectFile/redirect_file.ko /home/user/Kernel/share/os_kernal/RootKit/RedirectFile/redirect_file.o /home/user/Kernel/share/os_kernal/RootKit/RedirectFile/redirect_file.mod.o;  true

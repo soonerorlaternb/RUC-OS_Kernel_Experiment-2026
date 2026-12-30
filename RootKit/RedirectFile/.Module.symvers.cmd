@@ -1,0 +1,1 @@
+cmd_/home/user/Kernel/share/os_kernal/RootKit/RedirectFile/Module.symvers := sed 's/ko$$/o/' /home/user/Kernel/share/os_kernal/RootKit/RedirectFile/modules.order | scripts/mod/modpost    -o /home/user/Kernel/share/os_kernal/RootKit/RedirectFile/Module.symvers -e -i Module.symvers   -T -

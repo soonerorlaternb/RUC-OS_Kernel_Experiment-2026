@@ -11,7 +11,8 @@ make
 ```
 
 * 之后进入客户机，执行：
-
+cp -r /tmp/share/os_kernal/RootKit/SignalBlocker .
+cd SignalBlocker
 ```bash
 make malware
 make run

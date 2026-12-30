@@ -1,0 +1,1 @@
+cmd_/home/user/Kernel/share/os_kernal/RootKit/RedirectFile/modules.order := {   echo /home/user/Kernel/share/os_kernal/RootKit/RedirectFile/redirect_file.ko; :; } | awk '!x[$$0]++' - > /home/user/Kernel/share/os_kernal/RootKit/RedirectFile/modules.order

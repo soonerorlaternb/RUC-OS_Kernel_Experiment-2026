@@ -4,11 +4,11 @@
 
 ## 环境准备
 
-* （可选）编译指定版本内核，实验中采用v6.6。
+* （可选）编译指定版本内核，实验中采用v6.0。
 
 ```bash
 cd ~/Kernel
-./compile v6.6 x86_64
+./compile v6.0 i386
 ```
 
 > 注意：该实验请导出符号kallsyms_lookup_name。
@@ -17,8 +17,8 @@ cd ~/Kernel
 
 ```bash
 cd ~/Workdir/share
-git clone https://github.com/CheUhxg/RUC-OS_Kernel_Experiment-2025
-mv RUC-OS_Kernel_Experiment-2025 practice_kern
+git clone https://github.com/Sakura999999999/RUC-OS_Kernel_Experiment-2026.git
+mv RUC-OS_Kernel_Experiment-2026 practice_kern
 ```
 
 * 进入项目目录。
@@ -31,7 +31,7 @@ cd practice_kern/RootKit
 
 ```Makefile
 # 目标内核的根目录（确认是否存在对应目录）
-LINUX_KERNEL_PATH := /home/user/Kernel/v6.6/x86_64/
+LINUX_KERNEL_PATH := /home/user/Kernel/v6.0/i386/
 ```
 
 * 编译内核模块。
@@ -47,7 +47,7 @@ make
 * 启动qemu运行编译好的内核。
 
 ```bash
-./run v6.6 x86_64 focal
+./run v6.0 i386 buster 
 ```
 
 * 用户为user，无密码。

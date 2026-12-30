@@ -1,0 +1,1 @@
+cmd_/home/user/Kernel/share/os_kernal/RootKit/RedirectFile/redirect_file.mod := printf '%s\n'   redirect_file.o | awk '!x[$$0]++ { print("/home/user/Kernel/share/os_kernal/RootKit/RedirectFile/"$$0) }' > /home/user/Kernel/share/os_kernal/RootKit/RedirectFile/redirect_file.mod

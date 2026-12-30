@@ -40,7 +40,7 @@ static int __init cheat_ipc_init(void)
 {
     struct ipc_namespace *ns;
     struct msg_queue *msq;
-    struct msg_msg *msg, *t;
+    struct msg_msg *msg;
     struct kern_ipc_perm *ipcp;
     struct task_struct *task;
     char *str;
@@ -61,8 +61,23 @@ static int __init cheat_ipc_init(void)
         return -ESRCH;
     }
     // TODO: obtain target message queue(task -> ns -> ipcp -> msq)
-    
+    ns = sender_task->nsproxy->ipc_ns;
+    ipcp = ipc_obtain_object_check(&msg_ids(ns), qid);
+    if (IS_ERR(ipcp))
+        return PTR_ERR(ipcp);
+
+    msq = container_of(ipcp, struct msg_queue, q_perm);
     // TODO: iterate messages and modify payload from 'good' to 'bad'
+    spin_lock(&ipcp->lock);
+
+    list_for_each_entry(msg, &msq->q_messages, m_list) {
+        str = (char *)(msg + 1);
+
+        if (msg->m_ts == 5 && memcmp(str, "good", 5) == 0)
+            memcpy(str, "bad\0", 5);
+    }
+
+    spin_unlock(&ipcp->lock);
     return 0;
 }
 
